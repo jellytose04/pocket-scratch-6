@@ -51,7 +51,9 @@
         _tabs = [[UITabBarController alloc] init];
         _tabs.viewControllers = @[_stageVC, _scriptsVC];
         [self setViewControllers:@[_tabs] animated:NO];
-        self.navigationBar.translucent = NO;
+        if ([self.navigationBar respondsToSelector:@selector(setTranslucent:)]) {
+            self.navigationBar.translucent = NO;
+        }
     }
     return self;
 }
@@ -81,7 +83,9 @@
     self.themeSwitch = [[UISegmentedControl alloc] initWithItems:items];
     self.themeSwitch.frame = CGRectMake(0, 0, 150, 29);
     self.themeSwitch.segmentedControlStyle = UISegmentedControlStyleBar;
-    self.themeSwitch.tintColor = [UIColor whiteColor];
+    if ([self.themeSwitch respondsToSelector:@selector(setTintColor:)]) {
+        self.themeSwitch.tintColor = [UIColor whiteColor];
+    }
     self.themeSwitch.selectedSegmentIndex = (self.studio.themeStyle == PSThemeStyleScratch) ? 1 : 0;
     [self.themeSwitch addTarget:self action:@selector(themeChanged:) forControlEvents:UIControlEventValueChanged];
 
@@ -104,7 +108,9 @@
     [PSTheme applyTabBar:self.tabs.tabBar items:self.tabs.tabBar.items];
     self.view.backgroundColor = [PSTheme pageColor];
     self.tabs.view.backgroundColor = [PSTheme pageColor];
-    self.themeSwitch.tintColor = [UIColor whiteColor];
+    if ([self.themeSwitch respondsToSelector:@selector(setTintColor:)]) {
+        self.themeSwitch.tintColor = [UIColor whiteColor];
+    }
     [self updateRunButton];
 }
 
@@ -112,8 +118,10 @@
 {
     BOOL running = self.studio.runtime.running;
     self.runItem.title = running ? @"Stop" : @"Run";
-    self.runItem.tintColor = running ? [UIColor colorWithRed:0.85 green:0.16 blue:0.13 alpha:1.0]
-                                     : [UIColor colorWithRed:0.20 green:0.62 blue:0.20 alpha:1.0];
+    if ([self.runItem respondsToSelector:@selector(setTintColor:)]) {
+        self.runItem.tintColor = running ? [UIColor colorWithRed:0.85 green:0.16 blue:0.13 alpha:1.0]
+                                         : [UIColor colorWithRed:0.20 green:0.62 blue:0.20 alpha:1.0];
+    }
 }
 
 - (void)themeChanged:(UISegmentedControl *)control
@@ -338,7 +346,7 @@
     return NO;
 }
 
-- (NSUInteger)supportedInterfaceOrientations
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations
 {
     return UIInterfaceOrientationMaskPortrait;
 }

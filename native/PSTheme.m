@@ -144,7 +144,7 @@ static PSThemeStyle gPatternStyle = -1;
     if (!bar) { return; }
     if ([self isIOS6]) {
         bar.barStyle = UIBarStyleDefault;
-        bar.translucent = NO;
+        if ([bar respondsToSelector:@selector(setTranslucent:)]) { bar.translucent = NO; }
         bar.tintColor = nil;
         [bar setBackgroundImage:nil forBarMetrics:UIBarMetricsDefault];
         [bar setTitleTextAttributes:@{
@@ -155,7 +155,7 @@ static PSThemeStyle gPatternStyle = -1;
         }];
     } else {
         bar.barStyle = UIBarStyleBlack;
-        bar.translucent = NO;
+        if ([bar respondsToSelector:@selector(setTranslucent:)]) { bar.translucent = NO; }
         bar.tintColor = [UIColor whiteColor];
         [bar setBackgroundImage:[self solidImageWithColor:[UIColor colorWithRed:0.30 green:0.59 blue:1.0 alpha:1.0]]
                  forBarMetrics:UIBarMetricsDefault];
@@ -173,14 +173,14 @@ static PSThemeStyle gPatternStyle = -1;
     UIColor *selected;
     if ([self isIOS6]) {
         bar.barStyle = UIBarStyleBlack;
-        bar.translucent = NO;
+        if ([bar respondsToSelector:@selector(setTranslucent:)]) { bar.translucent = NO; }
         [bar setBackgroundImage:nil];
         [bar setSelectionIndicatorImage:nil];
         normal = [UIColor colorWithWhite:0.66 alpha:1.0];
         selected = [UIColor whiteColor];
     } else {
         bar.barStyle = UIBarStyleDefault;
-        bar.translucent = NO;
+        if ([bar respondsToSelector:@selector(setTranslucent:)]) { bar.translucent = NO; }
         [bar setBackgroundImage:[self solidImageWithColor:[UIColor whiteColor]]];
         [bar setSelectionIndicatorImage:[self solidImageWithColor:[UIColor colorWithRed:0.90 green:0.95 blue:1.0 alpha:1.0]]];
         normal = [UIColor colorWithRed:0.54 green:0.58 blue:0.66 alpha:1.0];
@@ -201,12 +201,12 @@ static PSThemeStyle gPatternStyle = -1;
     if (!toolbar) { return; }
     if ([self isIOS6]) {
         toolbar.barStyle = UIBarStyleDefault;
-        toolbar.translucent = NO;
+        if ([toolbar respondsToSelector:@selector(setTranslucent:)]) { toolbar.translucent = NO; }
         toolbar.tintColor = nil;
         [toolbar setBackgroundImage:nil forToolbarPosition:UIToolbarPositionAny barMetrics:UIBarMetricsDefault];
     } else {
         toolbar.barStyle = UIBarStyleDefault;
-        toolbar.translucent = NO;
+        if ([toolbar respondsToSelector:@selector(setTranslucent:)]) { toolbar.translucent = NO; }
         toolbar.tintColor = [self accentColor];
         [toolbar setBackgroundImage:[self solidImageWithColor:[UIColor whiteColor]]
                 forToolbarPosition:UIToolbarPositionAny
