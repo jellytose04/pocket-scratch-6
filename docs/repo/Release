@@ -7,10 +7,10 @@ Architectures: iphoneos-arm
 Components: main
 Description: Pocket Scratch 6 packages for iOS 6.
 MD5Sum:
- de18d7380c1b28896935238dbef8ffda 814 Packages
- 56e11590a4de5dcc86ccb606ed8ff5ed 473 Packages.gz
- 27cd8f35409558b64b0220b82cd9093f 540 Packages.bz2
+ bdf720da27d4b79e5d0d9fef66282a65 814 Packages
+ a6a490379a4fd963bbdb478a42d306b1 474 Packages.gz
+ b67dcb162eca05bedec2f045603c2d70 546 Packages.bz2
 SHA256:
- e120df1051ef869c82bb5a62b2e77914567adf256b1f0263e74bc481f0dbb3d8 814 Packages
- 94f4bd64dca678fa1c80dd769b331c2bd256f412fee61f15e0b59bbb9a8169c6 473 Packages.gz
- f1088b870ce938e532fc3e615bbe772c81cb78815dec0c4918246b069dda3308 540 Packages.bz2
+ 7c5befdb659d2bf8c28ee6d8562ee238b96bba3e48227410328b0f661f07a1a3 814 Packages
+ e99047eac8727e82f30c46735134a43c577d50ef64dd052c3893e058dcb6005d 474 Packages.gz
+ 98ce0de61eb80e4a6f780151d0e6b2393df5357c111f7ee46cd85a4f653c6066 546 Packages.bz2
