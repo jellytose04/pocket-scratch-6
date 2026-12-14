@@ -25,6 +25,14 @@ The source archive is used because this Windows workspace cannot compile the app
 tar -czf source.tar.gz index.html css js icon.png native tools README.md
 ```
 
+## iOS 6 IPA
+
+The same native app is available as an IPA:
+
+**<https://jellytose04.github.io/pocket-scratch-6/ipa/PocketScratch6-1.0.0.ipa>**
+
+The IPA contains `Payload/PocketScratch6.app`, the armv7 executable, the icons and `Info.plist` with `MinimumOSVersion` 6.0. It is **not Apple-signed**. Install it on a jailbroken iOS 6 device with AppSync Unified and a jailbreak IPA installer. A stock iPhone rejects it because it has no Apple signature; I cannot make an Apple-signed IPA without a signing identity and provisioning profile.
+
 ## Native app (iPhone 3GS)
 
 Source: [`native/`](native/README.md).
@@ -45,7 +53,7 @@ The request used the word "tweak". In jailbreak terms, a tweak is a library that
 
 ### Build status
 
-GitHub Actions built and published **v1.0.0** of the native package. The workflow uses a macOS runner, Theos, `ldid` and the patched iPhoneOS 9.3 SDK with a 6.0 deployment target. The package is [in the Pages repo](https://jellytose04.github.io/pocket-scratch-6/repo/) and at a [direct .deb URL](https://jellytose04.github.io/pocket-scratch-6/repo/debs/com.jellytose.pocketscratch6_1.0.0_iphoneos-arm.deb).
+GitHub Actions built and published **v1.0.0** of the native package. The workflow uses a macOS runner, Theos, `ldid` and the patched iPhoneOS 9.3 SDK with a 6.0 deployment target. The package is [in the Pages repo](https://jellytose04.github.io/pocket-scratch-6/repo/) and at a [direct .deb URL](https://jellytose04.github.io/pocket-scratch-6/repo/debs/com.jellytose.pocketscratch6_1.0.0_iphoneos-arm.deb). The same workflow also publishes an [iOS 6 IPA](https://jellytose04.github.io/pocket-scratch-6/ipa/PocketScratch6-1.0.0.ipa) for jailbroken devices.
 
 I downloaded the published `.deb` and checked it: it contains `PocketScratch6.app`, an armv7 Mach-O executable, `Info.plist` with `MinimumOSVersion` 6.0 and iPhone family 1, both icons and both launch images. Its SHA-256 matches the `Packages` index. I could **not** install it or run it on a real iPhone 3GS, so the UI and runtime on hardware are not verified. The static checks pass, but the first device run may still need fixes.
 
@@ -130,6 +138,7 @@ What was checked:
 - The web app was loaded in Chromium from a local server. Both themes, desktop and 390 px phone layouts, the iOS 6 Stage/Code tab bar, rename, autosave, tap-to-add, drag from the palette, delete to the palette, a reporter dropped into a `say` slot and the slot editor were exercised. There were no console or network errors.
 - The native source passes the structural check. GitHub Actions compiled and packaged it. The published `.deb` was downloaded and its contents, architecture, plist and checksum were checked. It was **not installed or run on an iOS 6 device**, and Melder itself was not run here.
 - The APT `Packages`, `Release`, compressed indexes, depiction page and `.deb` all return 200 on the public Pages site.
+- The published IPA was downloaded and checked: it has `Payload/PocketScratch6.app`, an armv7 executable, the icons and `MinimumOSVersion` 6.0. It was **not** installed or run on a device. It is not Apple-signed, so it is only for jailbroken iOS 6 devices.
 - The web app was **not** run on a real iOS 6 device either.
 
 ## Files

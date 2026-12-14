@@ -105,6 +105,29 @@ jobs:
           cd "$RUNNER_TEMP/src/native"
           make clean package FINALPACKAGE=1 TARGET=iphone:clang:9.3:6.0 2>&1 | tee build.log
 
+      - name: Make the iOS 6 IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/src/native/.theos/obj/armv7/PocketScratch6.app"
+          test -x "$APP/PocketScratch6"
+          VERSION="$(awk -F': ' '/^Version:/{print $2; exit}' "$RUNNER_TEMP/src/native/control")"
+          test -n "$VERSION"
+          IPA="PocketScratch6-${VERSION}.ipa"
+
+          rm -rf "$RUNNER_TEMP/ipa"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$IPA" Payload)
+          (cd "$RUNNER_TEMP/ipa" && shasum -a 256 "$IPA" > SHA256SUMS)
+
+          sed -e "s|__IPA__|$IPA|g" -e "s|__VERSION__|$VERSION|g" \
+            "$RUNNER_TEMP/src/tools/ipa-index.html" > "$RUNNER_TEMP/ipa/index.html"
+
+          rm -rf docs/ipa
+          cp -R "$RUNNER_TEMP/ipa" docs/ipa
+          echo "IPA: $IPA"
+
       - name: Publish the web studio and package repo
         if: success()
         shell: bash

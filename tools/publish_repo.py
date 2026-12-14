@@ -125,7 +125,8 @@ def write_index(out, fields, deb_name, source_url):
   <div class="meta">Version %s &middot; %s &middot; armv7</div>
   <p>%s</p>
   <p><a class="btn" href="debs/%s">Download .deb</a>
-     <a class="btn alt" href="depictions/%s.html">Package page</a></p>
+     <a class="btn alt" href="depictions/%s.html">Package page</a>
+     <a class="btn alt" href="../ipa/">iOS 6 IPA</a></p>
 </div>
 <div class="card">
   <h2>Add this source</h2>

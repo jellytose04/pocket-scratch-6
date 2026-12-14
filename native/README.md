@@ -85,6 +85,8 @@ killall SpringBoard
 
 You can also copy the `.deb` to the phone and open it in Filza, or put it in a Cydia repository. The app is installed to `/Applications/PocketScratch6.app`. No signing is needed on a jailbroken device.
 
+The Pages site also has an [iOS 6 IPA](https://jellytose04.github.io/pocket-scratch-6/ipa/PocketScratch6-1.0.0.ipa). It is not Apple-signed. Use it only on a jailbroken iOS 6 device with AppSync and a jailbreak IPA installer.
+
 If the icon does not appear, run `uicache` or respring. If the app opens to a black screen, check that the `.app` contains the executable, `Info.plist`, `Icon.png` and `Default.png`.
 
 ## Checks done here
