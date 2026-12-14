@@ -1,1 +1,0 @@
-The native build did not finish. Read docs/build-log.txt for the compiler output.
