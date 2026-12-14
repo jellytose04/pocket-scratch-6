@@ -9,6 +9,7 @@
 
 TARGET = iphone:clang:6.1:6.0
 ARCHS = armv7
+GO_EASY_ON_ME = 1
 INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk

@@ -70,6 +70,29 @@ jobs:
           print("module maps renamed: %d" % count)
           PY
 
+      - name: Drop the missing liblaunch re-export
+        shell: bash
+        run: |
+          python3 - "$THEOS/sdks/iPhoneOS9.3.sdk" <<'PY'
+          import sys
+          from pathlib import Path
+
+          sdk = Path(sys.argv[1])
+          changed = 0
+          for tbd in (sdk / "usr/lib").rglob("*.tbd"):
+              if tbd.name == "liblaunch.tbd":
+                  continue
+              text = tbd.read_text(encoding="utf-8")
+              if "liblaunch.dylib" not in text:
+                  continue
+              text = text.replace("'/usr/lib/system/liblaunch.dylib', ", "")
+              text = text.replace(", '/usr/lib/system/liblaunch.dylib'", "")
+              text = text.replace("'/usr/lib/system/liblaunch.dylib'", "")
+              tbd.write_text(text, encoding="utf-8")
+              changed += 1
+          print("tbd files without liblaunch: %d" % changed)
+          PY
+
       - name: Build the armv7 .deb
         shell: bash
         run: |
