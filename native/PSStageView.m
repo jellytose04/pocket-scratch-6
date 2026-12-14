@@ -64,7 +64,7 @@
             CGContextSaveGState(context);
             CGContextSetStrokeColorWithColor(context, [PSTheme accentColor].CGColor);
             CGContextSetLineWidth(context, 1.5);
-            CGContextSetLineDash(context, NULL, (CGFloat[]){3.0, 3.0}, 2);
+            CGContextSetLineDash(context, 0.0, (CGFloat[]){3.0, 3.0}, 2);
             CGContextStrokeEllipseInRect(context, CGRectInset(shapeRect, -1, -1));
             CGContextRestoreGState(context);
         }

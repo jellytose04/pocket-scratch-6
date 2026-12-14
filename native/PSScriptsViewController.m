@@ -111,7 +111,7 @@ typedef NS_ENUM(NSInteger, PSRowKind) {
         [label drawInRect:CGRectMake(tab.origin.x + 5, tab.origin.y + 4, tab.size.width - 10, 13)
                  withFont:[UIFont boldSystemFontOfSize:10]
             lineBreakMode:NSLineBreakByTruncatingTail
-                alignment:NSLeftTextAlignment];
+                alignment:NSTextAlignmentLeft];
         return;
     }
 
@@ -142,7 +142,7 @@ typedef NS_ENUM(NSInteger, PSRowKind) {
         [label drawInRect:CGRectMake(blockRect.origin.x + 10, blockRect.origin.y + 8, blockRect.size.width - 16, 16)
                  withFont:[UIFont systemFontOfSize:11]
             lineBreakMode:NSLineBreakByTruncatingTail
-                alignment:NSLeftTextAlignment];
+                alignment:NSTextAlignmentLeft];
         if (self.blockSelected) {
             [[PSTheme accentColor] setStroke];
             path.lineWidth = 2;
@@ -208,7 +208,7 @@ typedef NS_ENUM(NSInteger, PSRowKind) {
     [title drawInRect:CGRectMake(textX, blockRect.origin.y + 10, blockRect.origin.x + blockRect.size.width - textX - 10, 18)
              withFont:[PSTheme blockFont]
         lineBreakMode:NSLineBreakByTruncatingTail
-            alignment:NSLeftTextAlignment];
+            alignment:NSTextAlignmentLeft];
     CGContextRestoreGState(ctx);
 
     if (self.blockSelected) {

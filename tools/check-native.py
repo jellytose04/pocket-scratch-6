@@ -113,7 +113,7 @@ implemented = set()
 for match in re.finditer(r"^\s*[-+]\s*\([^)]*\)\s*([A-Za-z_][A-Za-z0-9_]*)", all_text, re.MULTILINE):
     implemented.add(match.group(1))
 # Selectors implemented by Foundation/UIKit, not by this project.
-system_selectors = {"localizedCaseInsensitiveCompare"}
+system_selectors = {"localizedCaseInsensitiveCompare", "setTranslucent", "setTintColor"}
 for match in re.finditer(r"@selector\(([A-Za-z_][A-Za-z0-9_]*):?\)", all_text):
     name = match.group(1)
     if name not in implemented and name not in system_selectors:
