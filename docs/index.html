@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<title>Pocket Scratch 6 for iOS 6</title>
+<link rel="apple-touch-icon" href="app/icon.png">
+<link rel="icon" href="app/icon.png" type="image/png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ececec url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGElEQVQIW2NkYGD4z8DAwMgABXAGNgGwSgwBAOQlB/8AAAAASUVORK5CYII=) repeat;color:#111;font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 36px}
+.hero{margin:18px 0 14px;border:1px solid #5d7496;border-radius:12px;background:#36547f;background:-webkit-gradient(linear,left top,left bottom,from(#5b81b5),to(#2f4c77));color:#fff;text-shadow:0 1px 0 #1d314d;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.hero-inner{padding:22px 20px 20px;text-align:center}
+.hero img{width:84px;height:84px;border-radius:18px;box-shadow:0 2px 5px rgba(0,0,0,.35);vertical-align:middle}
+.hero h1{margin:12px 0 2px;font-size:36px;line-height:1.1;letter-spacing:-1px}
+.hero .sub{margin:0;color:#e5eefc;font-size:15px}
+.badges{margin-top:12px;color:#dce8f8;font-size:12px}
+.card{margin-top:14px;padding:18px;border:1px solid #c6c6c6;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;font-size:21px;color:#16324f}
+h3{margin:16px 0 4px;font-size:15px;color:#333}
+p{margin:8px 0}
+a{color:#245f9e}
+code{display:inline-block;max-width:100%;padding:4px 7px;border:1px solid #d0d0d0;border-radius:5px;background:#f4f4f4;color:#111;font:13px/1.35 Menlo,Courier,monospace;word-break:break-all}
+.url{display:block;margin:10px 0;padding:11px;border:1px solid #b9c8da;border-radius:7px;background:#f5f8fc;font:13px/1.4 Menlo,Courier,monospace;word-break:break-all;color:#17375b}
+.btn{display:inline-block;margin:9px 8px 0 0;padding:10px 15px;border:1px solid #3f5f87;border-radius:7px;background:#4f79ab;background:-webkit-gradient(linear,left top,left bottom,from(#6891c1),to(#3d6497));color:#fff;text-decoration:none;font-weight:bold;text-shadow:0 1px 0 #2b4567}
+.btn.alt{border-color:#b0b6bd;background:#f7f7f7;background:-webkit-gradient(linear,left top,left bottom,from(#fff),to(#e8e8e8));color:#1b3d62;text-shadow:0 1px 0 #fff}
+.btn.small{padding:7px 11px;font-size:13px;margin-top:6px}
+ol,ul{margin:8px 0 8px 22px;padding:0}
+li{margin:6px 0}
+.grid{display:block}
+.grid .card{margin-top:12px}
+.status{border-left:4px solid #c58b00;background:#fffaf0}
+.status.ok{border-left-color:#2b7a2b;background:#f5fff5}
+.status.bad{border-left-color:#a52a2a;background:#fff5f5}
+.small{font-size:13px;color:#666}
+.foot{margin:22px 0 0;text-align:center;color:#666;font-size:12px}
+@media (min-width:620px){.grid{overflow:hidden}.grid .card{float:left;width:49%;margin-right:2%}.grid .card.last{margin-right:0}.hero h1{font-size:46px}.hero-inner{padding:30px 26px 26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-inner">
+      <img src="app/icon.png" alt="Pocket Scratch 6 icon">
+      <h1>Pocket Scratch 6</h1>
+      <p class="sub">A Scratch-style block studio for iOS 6</p>
+      <div class="badges">iPhone 3GS &middot; iOS 6.1.6 &middot; armv7 &middot; two skins</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Install with Melder</h2>
+    <p>Add this source in Melder, then install <b>Pocket Scratch 6</b> from the package list.</p>
+    <div class="url" id="source-url">https://jellytose04.github.io/pocket-scratch-6/repo/</div>
+    <ol>
+      <li>Open <b>Melder</b>.</li>
+      <li>Tap <b>Sources</b>, then <b>Edit</b>, then <b>Add</b>.</li>
+      <li>Enter the address above and tap <b>Add</b>.</li>
+      <li>Find <b>Pocket Scratch 6</b>, install it, then restart SpringBoard.</li>
+    </ol>
+    <p class="small">You can also enter the same address in Cydia or Zebra. The native package is built for iOS 6.0 and newer on armv7 devices.</p>
+    <p><a class="btn" href="repo/">Open the package repo</a><a class="btn alt" href="app/">Open the web studio</a></p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Native app</h2>
+      <p>A real UIKit app for the iPhone 3GS. No web view, no modern framework.</p>
+      <ul>
+        <li>Native stage, sprites and speech bubbles</li>
+        <li>28 blocks with a tap-to-edit list</li>
+        <li>iOS 6 and Scratch skins</li>
+        <li>Autosave in the app's Documents folder</li>
+      </ul>
+    </div>
+    <div class="card last">
+      <h2>Web studio</h2>
+      <p>The full freeform Scratch editor runs in iOS 6 Safari. It needs no install.</p>
+      <ul>
+        <li>Drag blocks and snap stacks</li>
+        <li>40+ blocks, reporters and C blocks</li>
+        <li>Larger stage and multiple sprites</li>
+        <li>Works as a Home Screen web app</li>
+      </ul>
+      <p><a class="btn small alt" href="app/">Open the web studio</a></p>
+    </div>
+  </div>
+
+  <div class="card status">
+    <h2>Build status</h2>
+    <p id="status-text">The native package is built by GitHub Actions. Check the package repo for the current build. If it is empty, the build is still running or has failed.</p>
+    <p class="small"><a href="repo/">Package repo</a> &middot; <a href="build-log.txt">Build log</a> &middot; <a href="https://github.com/jellytose04/pocket-scratch-6">Source on GitHub</a></p>
+  </div>
+
+  <div class="card">
+    <h2>How the repo works</h2>
+    <p>This is a flat APT repository. The <code>Packages</code> index and the <code>.deb</code> files are served by GitHub Pages. Melder, Cydia and Zebra can read it. The native package installs <code>PocketScratch6.app</code> to <code>/Applications</code>.</p>
+    <p class="small">The web studio and this page use the same files. The web studio stores its project in Safari local storage. The native app stores its project in its own Documents folder.</p>
+  </div>
+
+  <div class="card">
+    <h2>About</h2>
+    <p>Pocket Scratch 6 is an independent fan project. Scratch is a project of the Lifelong Kindergarten group at the MIT Media Lab. This project is not affiliated with or endorsed by MIT or the Scratch Foundation.</p>
+    <p class="small">No analytics, no accounts, no network use except loading this page.</p>
+  </div>
+
+  <p class="foot">Made for a jailbroken iPhone 3GS on iOS 6.1.6.</p>
+</div>
+</body>
+</html>

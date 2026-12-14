@@ -1,0 +1,121 @@
+name: Build native package and publish Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pocket-scratch-pages
+  cancel-in-progress: true
+
+env:
+  THEOS: ${{ github.workspace }}/theos
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Show the Xcode version
+        run: xcodebuild -version
+
+      - name: Extract the source archive
+        run: |
+          mkdir -p "$RUNNER_TEMP/src"
+          tar -xzf source.tar.gz -C "$RUNNER_TEMP/src"
+
+      - name: Install make and ldid
+        run: |
+          brew install make ldid
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+
+      - name: Install Theos and the iOS 9.3 SDK
+        run: |
+          set -euo pipefail
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          git clone --filter=blob:none --no-checkout --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks"
+          cd "$RUNNER_TEMP/theos-sdks"
+          git sparse-checkout init --cone
+          git sparse-checkout set iPhoneOS9.3.sdk
+          git checkout
+          cp -R iPhoneOS9.3.sdk "$THEOS/sdks/"
+          ls -1 "$THEOS/sdks"
+
+      - name: Build the armv7 .deb
+        shell: bash
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP/src/native"
+          make clean package FINALPACKAGE=1 TARGET=iphone:clang:9.3:6.0 2>&1 | tee build.log
+
+      - name: Publish the web studio and package repo
+        if: success()
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          rm -rf docs/app
+          mkdir -p docs/app docs/repo
+          cp "$RUNNER_TEMP/src/index.html" docs/app/index.html
+          cp "$RUNNER_TEMP/src/icon.png" docs/app/icon.png
+          cp -R "$RUNNER_TEMP/src/css" docs/app/css
+          cp -R "$RUNNER_TEMP/src/js" docs/app/js
+
+          DEB=$(ls "$RUNNER_TEMP/src/native/packages/"*.deb | head -n 1)
+          python3 "$RUNNER_TEMP/src/tools/publish_repo.py" \
+            "$DEB" \
+            --control "$RUNNER_TEMP/src/native/control" \
+            --out docs/repo \
+            --base-url "https://jellytose04.github.io/pocket-scratch-6/repo" \
+            --icon "$RUNNER_TEMP/src/icon.png"
+
+          rm -f docs/build-log.txt docs/build-status.txt
+          printf 'Native armv7 build succeeded. Package: %s\n' "$(basename "$DEB")" > docs/build-log.txt
+
+          git config user.name "Pocket Scratch Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish web studio and native package"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Publish the web studio and failed build log
+        if: failure()
+        shell: bash
+        run: |
+          set +e
+          rm -rf docs/app
+          mkdir -p docs/app docs/repo
+          if [ -d "$RUNNER_TEMP/src" ]; then
+            cp "$RUNNER_TEMP/src/index.html" docs/app/index.html
+            cp "$RUNNER_TEMP/src/icon.png" docs/app/icon.png
+            cp -R "$RUNNER_TEMP/src/css" docs/app/css
+            cp -R "$RUNNER_TEMP/src/js" docs/app/js
+            if [ -f "$RUNNER_TEMP/src/native/build.log" ]; then
+              cp "$RUNNER_TEMP/src/native/build.log" docs/build-log.txt
+            fi
+          fi
+          printf 'The native build did not finish. Read docs/build-log.txt for the compiler output.\n' > docs/build-status.txt
+          git config user.name "Pocket Scratch Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "CI: publish web studio and failed build log"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

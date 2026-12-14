@@ -1,0 +1,12 @@
+Package: com.jellytose.pocketscratch6
+Name: Pocket Scratch 6
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: A native Scratch-style block studio for iOS 6. Built for the iPhone 3GS on iOS 6.1.6, with an iOS 6 look and a flat Scratch look.
+Homepage: https://jellytose04.github.io/pocket-scratch-6/
+Depiction: https://jellytose04.github.io/pocket-scratch-6/repo/depictions/com.jellytose.pocketscratch6.html
+Icon: https://jellytose04.github.io/pocket-scratch-6/repo/CydiaIcon.png
+Maintainer: jellytose
+Author: jellytose
+Section: Applications
+Depends: firmware (>= 6.0)

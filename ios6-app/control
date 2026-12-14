@@ -1,0 +1,9 @@
+Package: com.example.pocketscratch6
+Name: Pocket Scratch 6
+Version: 1.0
+Architecture: iphoneos-arm
+Description: A Scratch-style block studio with an iOS 6 look and a plain Scratch look.
+Maintainer: Pocket Scratch 6
+Author: Pocket Scratch 6
+Section: Applications
+Depends: firmware (>= 6.0)
