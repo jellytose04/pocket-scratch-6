@@ -88,9 +88,14 @@ jobs:
               text = text.replace("'/usr/lib/system/liblaunch.dylib', ", "")
               text = text.replace(", '/usr/lib/system/liblaunch.dylib'", "")
               text = text.replace("'/usr/lib/system/liblaunch.dylib'", "")
+              text = text.replace("/usr/lib/system/liblaunch.dylib, ", "")
+              text = text.replace(", /usr/lib/system/liblaunch.dylib", "")
+              text = text.replace("/usr/lib/system/liblaunch.dylib", "")
               tbd.write_text(text, encoding="utf-8")
               changed += 1
           print("tbd files without liblaunch: %d" % changed)
+          if changed == 0:
+              raise SystemExit("no liblaunch reference was found; the SDK layout changed")
           PY
 
       - name: Build the armv7 .deb
