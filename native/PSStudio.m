@@ -184,7 +184,7 @@ static NSString *kThemeKey = @"PocketScratch6Theme";
 - (void)setThemeStyle:(PSThemeStyle)style
 {
     if (style != PSThemeStyleIOS6 && style != PSThemeStyleScratch) { style = PSThemeStyleIOS6; }
-    self.themeStyle = style;
+    _themeStyle = style;
     [PSTheme setStyle:style];
     [[NSUserDefaults standardUserDefaults] setInteger:style forKey:kThemeKey];
     [[NSUserDefaults standardUserDefaults] synchronize];
