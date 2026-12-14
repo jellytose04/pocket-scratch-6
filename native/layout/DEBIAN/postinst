@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refresh the SpringBoard icon cache after installing into /Applications.
+if command -v uicache >/dev/null 2>&1; then
+    uicache -p /Applications/PocketScratch6.app >/dev/null 2>&1 || uicache >/dev/null 2>&1 || true
+fi
+exit 0

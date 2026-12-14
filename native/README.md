@@ -125,6 +125,7 @@ I downloaded the published `.deb` and checked the archive, the armv7 Mach-O exec
 - `PSTheme.*` - iOS 6 and Scratch styling
 - `PSArt.*` - drawn sprites, icons and badges
 - `Resources/` - Info.plist, icons and launch images
+- `layout/DEBIAN/postinst` - refreshes the Home Screen icon cache after install
 - `build.sh` - Theos build helper
 
 ## Credits

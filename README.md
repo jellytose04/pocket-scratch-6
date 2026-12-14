@@ -22,7 +22,7 @@ The Pages site is built by GitHub Actions. The workflow takes `source.tar.gz`, b
 The source archive is used because this Windows workspace cannot compile the app. To refresh the archive after changing the native source or web app:
 
 ```sh
-tar -czf source.tar.gz index.html css js icon.png native tools README.md ios6-app
+tar -czf source.tar.gz index.html css js icon.png native tools README.md
 ```
 
 ## Native app (iPhone 3GS)
