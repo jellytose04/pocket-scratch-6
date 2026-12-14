@@ -1,0 +1,9 @@
+# Local generated files
+__pycache__/
+*.pyc
+.DS_Store
+
+# Theos build output
+native/.theos/
+native/packages/
+native/build.log
