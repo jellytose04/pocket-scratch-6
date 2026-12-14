@@ -117,6 +117,9 @@ jobs:
             --version "$VERSION" \
             --template "$RUNNER_TEMP/src/tools/ipa-index.html"
 
+          python3 "$RUNNER_TEMP/src/tools/check_ipa.py" \
+            "$RUNNER_TEMP/ipa" --version "$VERSION"
+
           rm -rf docs/ipa
           cp -R "$RUNNER_TEMP/ipa" docs/ipa
           echo "IPA: PocketScratch6-$VERSION.ipa"

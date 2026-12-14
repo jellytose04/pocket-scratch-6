@@ -138,7 +138,7 @@ What was checked:
 - The web app was loaded in Chromium from a local server. Both themes, desktop and 390 px phone layouts, the iOS 6 Stage/Code tab bar, rename, autosave, tap-to-add, drag from the palette, delete to the palette, a reporter dropped into a `say` slot and the slot editor were exercised. There were no console or network errors.
 - The native source passes the structural check. GitHub Actions compiled and packaged it. The published `.deb` was downloaded and its contents, architecture, plist and checksum were checked. It was **not installed or run on an iOS 6 device**, and Melder itself was not run here.
 - The APT `Packages`, `Release`, compressed indexes, depiction page and `.deb` all return 200 on the public Pages site.
-- The published IPA was downloaded and checked: it has `Payload/PocketScratch6.app`, an armv7 executable, the icons and `MinimumOSVersion` 6.0. It was **not** installed or run on a device. It is not Apple-signed, so it is only for jailbroken iOS 6 devices.
+- The published IPA was downloaded and checked: it has `Payload/PocketScratch6.app`, an armv7 executable, the icons and `MinimumOSVersion` 6.0. The workflow also runs `tools/check_ipa.py` on every build, so a missing plist, wrong architecture, bad executable mode or checksum mismatch fails CI. It was **not** installed or run on a device. It is not Apple-signed, so it is only for jailbroken iOS 6 devices.
 - The web app was **not** run on a real iOS 6 device either.
 
 ## Files
