@@ -16,7 +16,7 @@ include $(THEOS)/makefiles/common.mk
 APPLICATION_NAME = PocketScratch6
 PocketScratch6_FILES = $(wildcard *.m)
 PocketScratch6_FRAMEWORKS = UIKit Foundation CoreGraphics QuartzCore AudioToolbox
-PocketScratch6_CFLAGS = -fobjc-arc
+PocketScratch6_CFLAGS = -fobjc-arc -Wno-deprecated-module-dot-map -Wno-error=deprecated-module-dot-map
 PocketScratch6_INSTALL_PATH = /Applications
 PocketScratch6_RESOURCE_DIRS = Resources
 

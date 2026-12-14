@@ -53,6 +53,23 @@ jobs:
           cp -R iPhoneOS9.3.sdk "$THEOS/sdks/"
           ls -1 "$THEOS/sdks"
 
+      - name: Update the old SDK module maps
+        shell: bash
+        run: |
+          python3 - "$THEOS/sdks/iPhoneOS9.3.sdk" <<'PY'
+          import sys
+          from pathlib import Path
+
+          sdk = Path(sys.argv[1])
+          count = 0
+          for old in sdk.rglob("module.map"):
+              new = old.with_name("module.modulemap")
+              if not new.exists():
+                  old.rename(new)
+                  count += 1
+          print("module maps renamed: %d" % count)
+          PY
+
       - name: Build the armv7 .deb
         shell: bash
         run: |
