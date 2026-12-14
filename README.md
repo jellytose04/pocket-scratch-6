@@ -2,7 +2,7 @@
 
 Pocket Scratch 6 is a Scratch-style block studio for iOS 6. There are two builds:
 
-- **Native iPhone 3GS app** in [`native/`](native/README.md). This is a real Objective-C/UIKit app for a jailbroken **iPhone 3GS on iOS 6.1.6**. It installs from a jailbreak `.deb`. This is the build for the native request. It is **not compiled or tested in this workspace**; the public GitHub Actions build is set up in [`.github/workflows/build.yml`](.github/workflows/build.yml). See the native README for the build steps and limits.
+- **Native iPhone 3GS app** in [`native/`](native/README.md). This is a real Objective-C/UIKit app for a jailbroken **iPhone 3GS on iOS 6.1.6**. It installs from a jailbreak `.deb`. GitHub Actions builds it with Theos and publishes **v1.0.0** to the package repo. It has **not** been installed or run on a 3GS here; see the native README for the build steps and limits.
 - **Web prototype** in the project root. This is the full freeform Scratch editor that runs in iOS 6 Safari or a WebClip. It has the two visual modes and drag-and-drop blocks.
 
 ## GitHub Pages and Melder
@@ -45,7 +45,9 @@ The request used the word "tweak". In jailbreak terms, a tweak is a library that
 
 ### Build status
 
-The native app is **source only in this workspace**. This computer is Windows and has no Theos, macOS or iOS 6 SDK, so I could not compile the Objective-C, link UIKit or make the `.deb`. I also could not run it on a 3GS. The public GitHub Actions workflow is the build path: it uses a macOS runner, Theos, `ldid` and the patched iPhoneOS 9.3 SDK with a 6.0 deployment target. Check the [Pages package repo](https://jellytose04.github.io/pocket-scratch-6/repo/) and `docs/build-log.txt` for the result. The static checks pass, but the first real build may need small fixes.
+GitHub Actions built and published **v1.0.0** of the native package. The workflow uses a macOS runner, Theos, `ldid` and the patched iPhoneOS 9.3 SDK with a 6.0 deployment target. The package is [in the Pages repo](https://jellytose04.github.io/pocket-scratch-6/repo/) and at a [direct .deb URL](https://jellytose04.github.io/pocket-scratch-6/repo/debs/com.jellytose.pocketscratch6_1.0.0_iphoneos-arm.deb).
+
+I downloaded the published `.deb` and checked it: it contains `PocketScratch6.app`, an armv7 Mach-O executable, `Info.plist` with `MinimumOSVersion` 6.0 and iPhone family 1, both icons and both launch images. Its SHA-256 matches the `Packages` index. I could **not** install it or run it on a real iPhone 3GS, so the UI and runtime on hardware are not verified. The static checks pass, but the first device run may still need fixes.
 
 To build, on macOS or Linux with Theos and an iPhoneOS 6.1 SDK:
 
@@ -126,7 +128,8 @@ What was checked:
 
 - The web engine passes repeat, direction, wait, if/else, variables, click hats, key hats and save-load sanitising tests.
 - The web app was loaded in Chromium from a local server. Both themes, desktop and 390 px phone layouts, the iOS 6 Stage/Code tab bar, rename, autosave, tap-to-add, drag from the palette, delete to the palette, a reporter dropped into a `say` slot and the slot editor were exercised. There were no console or network errors.
-- The native source passes the structural check. It was **not compiled or run**. There is no iOS 6 device here and no Theos/iOS 6 SDK.
+- The native source passes the structural check. GitHub Actions compiled and packaged it. The published `.deb` was downloaded and its contents, architecture, plist and checksum were checked. It was **not installed or run on an iOS 6 device**, and Melder itself was not run here.
+- The APT `Packages`, `Release`, compressed indexes, depiction page and `.deb` all return 200 on the public Pages site.
 - The web app was **not** run on a real iOS 6 device either.
 
 ## Files

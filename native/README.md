@@ -4,7 +4,7 @@ This is the native version of Pocket Scratch 6. It is written in Objective-C wit
 
 The package is a jailbreak **app**, installed from a `.deb` like other Cydia packages. It is not a MobileSubstrate tweak. A tweak patches another app's process; a full-screen block studio needs its own app. The home screen icon opens the studio.
 
-I could not build or run this app on this computer. This machine is Windows and has no Theos, macOS or iOS 6 SDK. The project is complete source and a build recipe, not a tested binary. See [Checks done here](#checks-done-here) for what was verified.
+GitHub Actions builds this app with Theos and publishes the `.deb`. This Windows computer has no Theos, macOS or iOS 6 SDK, so I do not build it locally. The published package has **not** been installed or run on a real 3GS. See [Checks done here](#checks-done-here) for what was verified.
 
 ## What it does
 
@@ -89,7 +89,7 @@ If the icon does not appear, run `uicache` or respring. If the app opens to a bl
 
 ## Checks done here
 
-On this Windows computer I could not compile Objective-C or link UIKit. I ran:
+On this Windows computer I could not compile Objective-C or link UIKit locally. GitHub Actions compiled and packaged it. I ran:
 
 ```sh
 python tools/check-native.py
@@ -97,7 +97,7 @@ python tools/check-native.py
 
 This checks bracket balance, `@interface`/`@implementation`/`@end` counts, local imports, custom selectors, the plist keys, the icons and launch images, and the Makefile's application/architecture/resource/ARC settings. It is a structural check, not a compiler.
 
-I did not see the app launch, draw a block, build a package or run it on a 3GS. Expect to fix compiler warnings or small layout issues on the first real build.
+I downloaded the published `.deb` and checked the archive, the armv7 Mach-O executable, `Info.plist` (`MinimumOSVersion` 6.0, iPhone family 1), the icons, the launch images and the SHA-256 in `Packages`. I did not see the app launch, draw a block or run on a 3GS. Expect to fix small layout issues on the first device run.
 
 ## Known limits
 
